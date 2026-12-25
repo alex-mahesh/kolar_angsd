@@ -1,0 +1,52 @@
+location of the bam files:
+/home/alex/illumina_WGS/5_mapping
+
+########### making a 1_QC directory ##############
+cd /home/alex/angsd/1_QC
+
+############ creating the BAM list ###############
+## first we create a folder for bamlist ###########
+
+mkdir bam_lists
+
+############ Now generate the list automatically:#####################
+find /home/alex/illumina_WGS/5_mapping \
+-type f -name '*_sorted_deduplicated.bam' | sort \
+> bam_lists/kolar.bamlist
+
+// This command searches your mapping directory for all files ending in _sorted_deduplicated.bam and writes their full paths into kolar.bamlist.
+
+############## Count the number of BAM file ############
+wc -l kolar.bamlist
+
+################## Display the contents #######################
+cat kolar.bamlist
+
+#################### Defining reference genome as a variable:
+
+REF=/home/alex/illumina_WGS/5_mapping/GCA_031876335.1_mHipLar1.pri_genomic.fna
+
+########################### Check that the reference index exists ##########################
+ls -lh ${REF} ${REF}.fai
+
+################################ installing an environment for angsd ##############################
+
+conda create -n angsd -c bioconda angsd
+
+########################################## running angsd QC ##############################
+the working directory: /home/alex/angsd/1_QC
+
+angsd \
+-b bam_lists/kolar.bamlist \
+-ref $REF \
+-out kolar_qc \
+-P 8 \
+-uniqueOnly 1 \
+-remove_bads 1 \
+-only_proper_pairs 1 \
+-minMapQ 20 \
+-minQ 20 \
+-doQsDist 1 \
+-doDepth 1 \
+-doCounts 1 \
+-maxDepth 200

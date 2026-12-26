@@ -1,0 +1,27 @@
+
+########################## generating the genotype likelihoods ############################
+
+// running the below code from this directory - home/alex/angsd
+// this code is strict beacuse of minInd 18
+
+angsd \
+-b 1_QC/bam_lists/kolar.bamlist \
+-ref "$REF" \
+-out 2_genotype_likelihood/hipposideros_all21_minInd18 \
+-P 8 \
+-uniqueOnly 1 \
+-remove_bads 1 \
+-only_proper_pairs 1 \
+-minMapQ 30 \
+-minQ 30 \
+-minInd 18 \
+-GL 1 \
+-doMajorMinor 1 \
+-doMaf 1 \
+-skipTriallelic 1 \
+-SNP_pval 1e-3 \
+-doCounts 1 \
+-doPost 1 \
+-doGeno 32
+
+

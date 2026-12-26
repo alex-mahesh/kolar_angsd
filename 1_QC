@@ -22,6 +22,15 @@ wc -l kolar.bamlist
 ################## Display the contents #######################
 cat kolar.bamlist
 
+################### creating sample name file(this will be useful while plotting results) #########################
+
+while read bam; do
+    basename "$bam" .bam
+done < kolar.bamlist \
+> sample_names.txt
+
+###########################################################################################
+
 #################### Defining reference genome as a variable:
 
 REF=/home/alex/illumina_WGS/5_mapping/GCA_031876335.1_mHipLar1.pri_genomic.fna
@@ -50,3 +59,13 @@ angsd \
 -doDepth 1 \
 -doCounts 1 \
 -maxDepth 200
+
+
+// kolar_qc.arg  kolar_qc.depthGlobal  kolar_qc.depthSample  kolar_qc.qs -these files get generated.
+
+// from the above obtained files, I need to establish the final fitering parameters (there is an r script for that). I havent done it yet.
+
+
+
+
+
